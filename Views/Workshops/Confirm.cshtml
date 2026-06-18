@@ -1,0 +1,22 @@
+@model WorkshopRSVP.Models.Rsvp
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<h1>RSVP Confirmed</h1>
+
+@if (ViewData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @ViewData["Message"]
+    </div>
+}
+
+<ul>
+    <li><strong>Name:</strong> @Model.FullName</li>
+    <li><strong>Workshop:</strong> @Model.WorkshopTitle</li>
+    <li><strong>Needs Accommodation:</strong> @(Model.NeedsAccommodation ? "Yes" : "No")</li>
+</ul>
+
+<a asp-controller="Workshops" asp-action="Registrations" class="btn btn-secondary">View All Registrations</a>
+<a asp-controller="Workshops" asp-action="Index" class="btn btn-link">Back to Workshops</a>

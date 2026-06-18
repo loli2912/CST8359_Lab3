@@ -1,0 +1,35 @@
+@model List<WorkshopRSVP.Models.Rsvp>
+@{
+    ViewData["Title"] = "Registrations";
+}
+
+<h1>All Registrations</h1>
+
+@if (!Model.Any())
+{
+    <p>No registrations yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Workshop</th>
+                <th>Needs Accommodation</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.FullName</td>
+                    <td>@r.WorkshopTitle</td>
+                    <td>@(r.NeedsAccommodation ? "Yes" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Workshops" asp-action="Index" class="btn btn-link">Back to Workshops</a>
